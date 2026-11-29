@@ -20,12 +20,16 @@
   const grade = (pt) => (pt === 1 ? "full" : pt > 0 ? "half" : "zero");
   const complete = (a) => !!a && a.length === 4 && a.every(Boolean);
   const loadAnswers = (ed, part) => ((store.get(`tbo:${ed}:${part}`) || {}).ans) || {};
-  // Desktop build: PDFs are opened through the bundled PDF.js viewer instead
-  // of the browser's built-in one, and the 84 MB source/ folders are absent.
+  // PDFs are shown with the bundled PDF.js viewer in the desktop build and on
+  // the web (phones can't show PDFs inside a page). Opened straight from disk
+  // (file://) PDF.js can't load files, so the browser's own viewer is used.
+  // The desktop build also leaves out the 84 MB source/ folders.
   const DESKTOP = !!window.TBO_DESKTOP;
-  const pdfSrc = (path, page) => DESKTOP
-    ? "pdfjs/web/viewer.html?file=" + encodeURIComponent("/" + path) + (page ? "#page=" + page : "")
-    : url(path) + (page ? "#page=" + page : "");
+  const VIEWER = DESKTOP ? "pdfjs/web/viewer.html"
+    : /^https?:$/.test(location.protocol) ? "desktop/pdfjs/web/viewer.html" : null;
+  const pdfSrc = (path, page) => (VIEWER
+    ? VIEWER + "?file=" + encodeURIComponent(new URL(url(path), location.href).pathname)
+    : url(path)) + (page ? "#page=" + page : "");
 
   // Score every completed question. "?" key items (no verdict in the source) count as correct.
   function evaluate(p, ans) {
@@ -118,7 +122,7 @@
       else if (started) { status = `In progress · ${res.done}/${p.count} questions · ${fmt(res.pts)} pts`; meter = res.done / p.count; }
       const link = (path, label) => DESKTOP
         ? `<button class="link" data-view="${esc(path)}">${label}</button>`
-        : `<a href="${url(path)}" target="_blank">${label}</a>`;
+        : `<a href="${pdfSrc(path)}" target="_blank">${label}</a>`;
       const links = [link(p.exam, "PDF")];
       if (p.key) links.push(link(p.key, "Answer key"));
       if (p.sheet) links.push(link(p.sheet, "✓/✗ sheet"));
@@ -196,6 +200,10 @@
       frame.src = "about:blank"; // reload so the #page jump always applies
       setTimeout(() => { frame.src = src; }, 30);
     }
+    // On narrow screens the paper sits above the answers: bring it back into view.
+    function revealPdf() {
+      if (window.matchMedia("(max-width: 960px)").matches) frame.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
     function focusQ(q, scroll) {
       cur = String(q);
       rowsEl.querySelectorAll(".q.cur").forEach((r) => r.classList.remove("cur"));
@@ -247,7 +255,7 @@
         <p class="muted">Per question: 4 right = 1, 3 right = 0.6, 2 right = 0.2, otherwise 0.
         ${p.key ? (DESKTOP
           ? `<button class="link" data-view="${esc(p.key)}">Open the full answer key</button>`
-          : `<a href="${url(p.key)}" target="_blank">Open the full answer key</a>`) : ""}</p>`;
+          : `<a href="${pdfSrc(p.key)}" target="_blank">Open the full answer key</a>`) : ""}</p>`;
     }
 
     function setAnswer(q, i, v) {
@@ -268,9 +276,11 @@
       } else if (b.dataset.jump) {
         focusQ(b.dataset.jump);
         showPdf(p.exam, p.examPages[+b.dataset.jump - p.first], false);
+        revealPdf();
       } else if (b.dataset.why) {
         focusQ(b.dataset.why);
         showPdf(p.key, p.keyPages[+b.dataset.why - p.first], true);
+        revealPdf();
       } else if (b.classList.contains("tf")) {
         focusQ(b.dataset.q);
         setAnswer(b.dataset.q, +b.dataset.i, b.dataset.v);
