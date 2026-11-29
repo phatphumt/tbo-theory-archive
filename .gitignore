@@ -1,0 +1,17 @@
+# build tooling and outputs (the portable Node/Rust helpers live here)
+.tools/
+
+# desktop build artifacts
+desktop/dist/
+desktop/node_modules/
+desktop/src-tauri/target/
+desktop/src-tauri/gen/
+desktop/TBO Archive.exe
+desktop/TBO Archive Setup.exe
+
+# original competition reports / with-answer sources (kept local only)
+tbo*/source/
+
+# local tooling
+.claude/
+__pycache__/

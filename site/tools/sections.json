@@ -1,0 +1,25 @@
+{
+ "_note": "Theory section maps used to extract each year's papers (pages are 1-based, inclusive; cover = report page put in front). Paths are relative to the tbos folder.",
+ "years": [
+  {"edition": 15, "be": 2561, "folder": "tbo61", "papers": [
+   {"part": "A", "source": "tbo61/source/ข้อสอบภาคทฤษฎี_PartA+PartB_FiNAL.pdf", "start": 1, "end": 46},
+   {"part": "B", "source": "tbo61/source/ข้อสอบภาคทฤษฎี_PartA+PartB_FiNAL.pdf", "start": 47, "end": 96}]},
+  {"edition": 16, "be": 2562, "folder": "tbo62", "papers": [
+   {"part": "A", "source": "tbo62/source/PartA_TBO2019_เฉลยคำตอบ_11 Apr 2019.pdf", "start": 1, "end": 67}]},
+  {"edition": 17, "be": 2563, "folder": "tbo63", "papers": [
+   {"part": "A", "source": "tbo63/source/ข้อสอบ-TBO17-แบบมีเฉลย.pdf", "start": 1, "end": 50},
+   {"part": "B", "source": "tbo63/source/ข้อสอบ-TBO17-แบบมีเฉลย.pdf", "start": 51, "end": 100}]},
+  {"edition": 19, "be": 2565, "folder": "tbo65", "papers": [
+   {"part": "A", "source": "tbo65/source/tbo65.pdf", "start": 1, "end": 61},
+   {"part": "B", "source": "tbo65/source/tbo65.pdf", "start": 62, "end": 122, "cover": 1}]},
+  {"edition": 21, "be": 2567, "folder": "tbo67", "papers": [
+   {"part": "A", "source": "tbo67/source/TBO21_lecture_partA.pdf", "start": 1, "end": 64},
+   {"part": "B", "source": "tbo67/source/TBO21_lecture_partB.pdf", "start": 1, "end": 68}]},
+  {"edition": 22, "be": 2568, "folder": "tbo68", "papers": [
+   {"part": "A", "source": "tbo68/source/TBO22-รายงานการจัดการแข่งขัน-สรุปข้อสอบ.pdf", "start": 55, "end": 114},
+   {"part": "B", "source": "tbo68/source/TBO22-รายงานการจัดการแข่งขัน-สรุปข้อสอบ.pdf", "start": 115, "end": 156}]},
+  {"edition": 23, "be": 2569, "folder": "tbo69", "papers": [
+   {"part": "A", "source": "tbo69/source/รายงานการแข่งขันชีววิทยาโอลิมปิกระดับชาติ ครั้งที่23.pdf", "start": 51, "end": 118},
+   {"part": "B", "source": "tbo69/source/รายงานการแข่งขันชีววิทยาโอลิมปิกระดับชาติ ครั้งที่23.pdf", "start": 120, "end": 185}]}
+ ]
+}

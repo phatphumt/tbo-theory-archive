@@ -1,0 +1,13 @@
+{
+  "name": "tbo-archive-desktop",
+  "private": true,
+  "version": "1.0.0",
+  "description": "TBO Archive desktop build",
+  "scripts": {
+    "stage": "python stage.py",
+    "build": "python stage.py && tauri build"
+  },
+  "devDependencies": {
+    "@tauri-apps/cli": "^2"
+  }
+}
