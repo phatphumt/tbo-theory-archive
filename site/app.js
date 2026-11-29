@@ -135,7 +135,7 @@
     const years = DATA.years.map((y) => `<article class="year">
         <div class="yhead"><div class="ed">TBO ${y.edition}</div>
           <div class="small muted">${y.ce} · BE ${y.be}</div>
-          ${DESKTOP ? "" : `<a class="small" href="${url(y.folder)}/source/" target="_blank">Source files</a>`}</div>
+          ${DESKTOP || location.protocol !== "file:" ? "" : `<a class="small" href="${url(y.folder)}/source/" target="_blank">Source files</a>`}</div>
         ${card(y, "A")}${card(y, "B")}
       </article>`).join("");
     app.innerHTML = `<section class="intro">
