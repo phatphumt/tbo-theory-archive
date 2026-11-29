@@ -20,13 +20,15 @@
   const grade = (pt) => (pt === 1 ? "full" : pt > 0 ? "half" : "zero");
   const complete = (a) => !!a && a.length === 4 && a.every(Boolean);
   const loadAnswers = (ed, part) => ((store.get(`tbo:${ed}:${part}`) || {}).ans) || {};
-  // PDFs are shown with the bundled PDF.js viewer in the desktop build and on
-  // the web (phones can't show PDFs inside a page). Opened straight from disk
-  // (file://) PDF.js can't load files, so the browser's own viewer is used.
-  // The desktop build also leaves out the 84 MB source/ folders.
+  // PDFs are shown with a bundled PDF.js viewer in the desktop build and on
+  // the web (phones can't show PDFs inside a page). The web uses PDF.js's
+  // "legacy" build (site/pdfjs), which carries polyfills for older Safari;
+  // the desktop app (Chromium WebView2) uses the modern build. Opened straight
+  // from disk (file://) PDF.js can't load files, so the browser's own viewer
+  // is used. The desktop build also leaves out the 84 MB source/ folders.
   const DESKTOP = !!window.TBO_DESKTOP;
   const VIEWER = DESKTOP ? "pdfjs/web/viewer.html"
-    : /^https?:$/.test(location.protocol) ? "desktop/pdfjs/web/viewer.html" : null;
+    : /^https?:$/.test(location.protocol) ? "site/pdfjs/web/viewer.html" : null;
   const pdfSrc = (path, page) => (VIEWER
     ? VIEWER + "?file=" + encodeURIComponent(new URL(url(path), location.href).pathname)
     : url(path)) + (page ? "#page=" + page : "");
@@ -245,12 +247,14 @@
       $("count").textContent = `${done}/${p.count} ${p.answers ? "checked" : "answered"}`;
       if (!p.answers) return;
       $("pts").innerHTML = `<b>${fmt(res.pts)}</b> <span class="muted">pts</span>`;
-      const sc = $("score");
-      sc.hidden = !res.done;
-      if (!res.done) return;
+      // The summary is always shown, with a fixed two-line layout, so the question
+      // list below never jumps when the first question is checked (a moving list
+      // makes the next tap land on the wrong row on phones).
+      $("score").hidden = false;
       const finished = res.done === p.count;
-      $("sum").innerHTML = `${finished ? "Final score" : "So far"} <b>${fmt(res.pts)} / ${finished ? p.count : res.done}</b>
-        <span class="muted small">${res.stm}/${res.known} statements correct${finished ? "" : ` · ${p.count - res.done} left`}</span>`;
+      $("sum").innerHTML = `<span class="sum1">${finished ? "Final score" : "So far"}
+          <b>${res.done ? `${fmt(res.pts)} / ${finished ? p.count : res.done}` : "–"}</b></span>
+        <span class="sum2 muted small">${res.done ? `${res.stm}/${res.known} statements correct` : "No questions checked yet"}${finished ? "" : ` · ${p.count - res.done} left`}</span>`;
       const secRows = res.secs.map((s) => `<tr><td>${esc(s.name)}</td><td>${s.done}/${s.n}</td>
         <td>${s.done ? `${s.stm}/${s.known}` : "–"}</td><td>${s.done ? `${fmt(s.pts)}/${s.done}` : "–"}</td></tr>`).join("");
       $("breakdown").innerHTML = `<table><tr><th>Section</th><th>Done</th><th>Statements</th><th>Points</th></tr>${secRows}</table>

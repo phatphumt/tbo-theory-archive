@@ -35,3 +35,10 @@ Progress is saved in the browser / app.
   scripts (`--skill=<path>`).
 - `powershell -ExecutionPolicy Bypass -File desktop\build.ps1` builds the Tauri app
   and its NSIS installer (see `desktop/README.md` for prerequisites).
+
+## Third-party
+
+PDFs are displayed with [PDF.js](https://github.com/mozilla/pdf.js) 6.5.438 (Apache-2.0):
+
+- `site/pdfjs/` – the official **legacy** build (`pdfjs-6.5.438-legacy-dist.zip`, source maps and the sample PDF removed), used by the website. It includes polyfills, so it runs on Safari/iOS 17.4+ as well as current browsers. The modern build needs JavaScript features (`Map.prototype.getOrInsertComputed`, `Math.sumPrecise`) that Safari does not have yet.
+- `desktop/pdfjs/` – the modern build, used by the desktop app (Chromium-based WebView2).

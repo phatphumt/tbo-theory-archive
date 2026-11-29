@@ -1,24 +1,46 @@
+/* Plain values + a dark-mode media query (not light-dark()/color-mix(), which older Safari lacks). */
 :root {
   color-scheme: light dark;
-  --fg: light-dark(#16181d, #e9eaee);
-  --bg: light-dark(#ffffff, #121316);
-  --soft: light-dark(#f5f6f8, #1b1d22);
-  --muted: light-dark(#6b7280, #9aa0aa);
-  --line: light-dark(#e5e7eb, #2c2f36);
-  --accent: light-dark(#2457d6, #7aa2ff);
-  --accent-soft: light-dark(#e8eefc, #1f2a45);
-  --green: light-dark(#15803d, #4ade80);
-  --green-bg: light-dark(#e7f6ec, #183a25);
-  --red: light-dark(#c62828, #f87171);
-  --red-bg: light-dark(#fdeaea, #4a1f22);
-  --amber: light-dark(#b45309, #fbbf24);
-  --amber-bg: light-dark(#fdf3e2, #3d2e12);
+  --fg: #16181d;
+  --bg: #ffffff;
+  --soft: #f5f6f8;
+  --muted: #6b7280;
+  --line: #e5e7eb;
+  --line-strong: #cfd4dc;
+  --accent: #2457d6;
+  --accent-soft: #e8eefc;
+  --accent-mid: #b2c4f1;
+  --green: #15803d;
+  --green-bg: #e7f6ec;
+  --red: #c62828;
+  --red-bg: #fdeaea;
+  --amber: #b45309;
+  --amber-bg: #fdf3e2;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --fg: #e9eaee;
+    --bg: #121316;
+    --soft: #1b1d22;
+    --muted: #9aa0aa;
+    --line: #2c2f36;
+    --line-strong: #3a3e47;
+    --accent: #7aa2ff;
+    --accent-soft: #1f2a45;
+    --accent-mid: #364568;
+    --green: #4ade80;
+    --green-bg: #183a25;
+    --red: #f87171;
+    --red-bg: #4a1f22;
+    --amber: #fbbf24;
+    --amber-bg: #3d2e12;
+  }
 }
 * { box-sizing: border-box; }
-body { margin: 0; font: 14px/1.5 Inter, system-ui, "Segoe UI", sans-serif; color: var(--fg); background: var(--bg); -webkit-font-smoothing: antialiased; }
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+body { margin: 0; font: 14px/1.5 Inter, system-ui, -apple-system, "Segoe UI", sans-serif; color: var(--fg); background: var(--bg); -webkit-font-smoothing: antialiased; }
 a { color: var(--accent); text-decoration: none; }
-a:hover { text-decoration: underline; }
-button { font: inherit; color: inherit; cursor: pointer; }
+button { font: inherit; color: inherit; cursor: pointer; -webkit-appearance: none; appearance: none; touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
 button:disabled { cursor: default; }
 .muted { color: var(--muted); }
 .small { font-size: 13px; }
@@ -26,16 +48,12 @@ kbd { font: 500 12px Inter, system-ui, sans-serif; border: 1px solid var(--line)
 
 header { position: sticky; top: 0; z-index: 5; height: 52px; padding: 0 20px; display: flex; align-items: center; gap: 10px; background: var(--bg); border-bottom: 1px solid var(--line); }
 header a { color: var(--fg); font-weight: 600; letter-spacing: -0.01em; }
-header a:hover { text-decoration: none; }
 header a::before { content: ""; display: inline-block; width: 10px; height: 10px; border-radius: 3px; background: var(--accent); margin-right: 8px; }
 #crumb { color: var(--muted); }
 
 .btn { display: inline-block; padding: 6px 14px; border-radius: 6px; background: var(--accent); color: var(--bg); font-weight: 500; border: 0; }
-.btn:hover { text-decoration: none; opacity: .9; }
 .quiet { border: 1px solid var(--line); background: var(--bg); border-radius: 6px; padding: 4px 10px; font-size: 13px; }
-.quiet:hover { border-color: var(--muted); }
 .link { border: 0; background: none; padding: 0; color: var(--accent); font-size: 13px; }
-.link:hover { text-decoration: underline; }
 
 /* ---------- homepage ---------- */
 main.archive { max-width: 980px; margin: 56px auto 80px; padding: 0 20px; }
@@ -48,7 +66,6 @@ main.archive { max-width: 980px; margin: 56px auto 80px; padding: 0 20px; }
 .yhead { display: flex; flex-direction: column; gap: 2px; }
 .ed { font-size: 18px; font-weight: 600; letter-spacing: -0.01em; }
 .part { border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px; display: flex; flex-direction: column; gap: 8px; transition: border-color .15s; }
-.part:hover { border-color: light-dark(#cfd4dc, #3a3e47); }
 .part.empty { border-style: dashed; color: var(--muted); background: var(--soft); }
 .ptop { display: flex; justify-content: space-between; align-items: baseline; }
 .pname { font-weight: 600; }
@@ -77,8 +94,7 @@ main.exam { display: grid; grid-template-columns: minmax(0, 1fr) 520px; height: 
 .ptsbig b { font-size: 18px; font-weight: 600; }
 .map { display: grid; grid-template-columns: repeat(25, 1fr); gap: 3px; }
 .map button { height: 12px; border: 0; padding: 0; border-radius: 2px; background: var(--line); }
-.map button:hover { outline: 1px solid var(--muted); }
-.map .partial { background: color-mix(in srgb, var(--accent) 35%, var(--bg)); }
+.map .partial { background: var(--accent-mid); }
 .map .done { background: var(--accent); }
 .map .full { background: var(--green); }
 .map .half { background: var(--amber); }
@@ -91,9 +107,12 @@ main.exam { display: grid; grid-template-columns: minmax(0, 1fr) 520px; height: 
 .note { margin: 14px 20px 0; padding: 9px 12px; border-radius: 8px; background: var(--soft); font-size: 13px; }
 .note.key { background: var(--accent-soft); }
 details.score { margin: 14px 20px 0; border: 1px solid var(--line); border-radius: 10px; padding: 10px 14px; }
-details.score summary { cursor: pointer; display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; list-style: none; }
+/* fixed two-line summary: line 1 = score + toggle, line 2 = statements (never wraps) */
+details.score summary { cursor: pointer; display: grid; grid-template-columns: 1fr auto; align-items: baseline; column-gap: 8px; list-style: none; }
 details.score summary::-webkit-details-marker { display: none; }
-details.score summary::after { content: "Breakdown ▾"; margin-left: auto; font-size: 12px; color: var(--muted); }
+details.score summary::after { content: "Breakdown ▾"; grid-column: 2; grid-row: 1; font-size: 12px; color: var(--muted); white-space: nowrap; }
+details.score .sum1 { grid-column: 1; grid-row: 1; white-space: nowrap; }
+details.score .sum2 { grid-column: 1 / -1; grid-row: 2; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 details.score[open] summary::after { content: "Hide ▴"; }
 details.score summary b { font-size: 16px; font-weight: 600; }
 details.score table { width: 100%; border-collapse: collapse; margin-top: 10px; font-size: 13px; }
@@ -105,15 +124,12 @@ details.score p { margin: 8px 0 0; font-size: 12px; }
 .qs { padding: 4px 12px 8px; }
 .sec { font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); margin: 20px 8px 6px; }
 .q { padding: 5px 8px; border-radius: 8px; }
-.q:hover { background: var(--soft); }
 .q.cur { background: var(--accent-soft); }
 .qn { height: 28px; border: 0; background: none; border-radius: 6px; font-weight: 600; font-variant-numeric: tabular-nums; text-align: left; padding: 0 6px; }
-.qn:hover { color: var(--accent); }
 .seg { display: inline-flex; width: 64px; border: 1px solid var(--line); border-radius: 7px; overflow: hidden; background: var(--bg); }
 .seg.unk { border-style: dashed; border-color: var(--muted); }
 .tf { flex: 1; height: 28px; border: 0; padding: 0; background: none; color: var(--muted); font-weight: 500; font-size: 13px; }
 .tf + .tf { border-left: 1px solid var(--line); }
-.tf:hover:not(:disabled) { background: var(--soft); color: var(--fg); }
 .tf.pick { background: var(--accent); color: var(--bg); }
 .seg.unk .tf.pick { background: var(--muted); }
 .tf.good { background: var(--green); color: var(--bg); }
@@ -138,6 +154,29 @@ details.score p { margin: 8px 0 0; font-size: 12px; }
   .res { flex-direction: column; align-items: flex-end; gap: 0; }
   .top { padding-left: 12px; padding-right: 12px; }
   .qs { padding-left: 4px; padding-right: 4px; }
+}
+
+/* Hover effects only for a real mouse: on touch screens :hover sticks after a tap
+   and would hide the selected state. A selected T/F never takes the hover colour. */
+@media (hover: hover) and (pointer: fine) {
+  a:hover { text-decoration: underline; }
+  header a:hover, .btn:hover { text-decoration: none; }
+  .btn:hover { opacity: .9; }
+  .quiet:hover { border-color: var(--muted); }
+  .link:hover { text-decoration: underline; }
+  .part:hover { border-color: var(--line-strong); }
+  .map button:hover { outline: 1px solid var(--muted); }
+  .q:hover { background: var(--soft); }
+  .q.cur:hover { background: var(--accent-soft); }
+  .qn:hover { color: var(--accent); }
+  .tf:not(.pick):not(:disabled):hover { background: var(--soft); color: var(--fg); }
+}
+
+/* Touch screens: bigger targets */
+@media (pointer: coarse) {
+  .tf { height: 38px; font-size: 15px; }
+  .qn { height: 38px; }
+  .map button { height: 16px; }
 }
 
 /* ---------- desktop PDF modal ---------- */
