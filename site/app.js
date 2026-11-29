@@ -202,7 +202,9 @@
     }
     // On narrow screens the paper sits above the answers: bring it back into view.
     function revealPdf() {
-      if (window.matchMedia("(max-width: 960px)").matches) frame.scrollIntoView({ behavior: "smooth", block: "start" });
+      if (!window.matchMedia("(max-width: 960px)").matches) return;
+      const header = document.querySelector("header").offsetHeight; // sticky header covers the top
+      window.scrollTo(0, frame.getBoundingClientRect().top + window.scrollY - header);
     }
     function focusQ(q, scroll) {
       cur = String(q);
