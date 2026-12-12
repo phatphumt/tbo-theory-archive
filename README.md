@@ -28,6 +28,12 @@ Pick a paper and answer the T/F statements. Each question is checked as soon as
 all 4 statements are answered: 4 right = 1 point, 3 = 0.6, 2 = 0.2, otherwise 0.
 Progress is saved in the browser / app.
 
+## Text in the PDFs
+
+The source reports have damaged hidden text; `site/tools/fix_text.py` repairs it
+so copy and search give real Thai. Where ◌ำ was drawn as two glyphs (TBO 15-17)
+it extracts as `ํ` + `า`; in Python use `text.replace("\u0e4d\u0e32", "\u0e33")`.
+
 ## Building
 
 - `python -I site/tools/build_data.py` regenerates `site/data.js` (answers, page
