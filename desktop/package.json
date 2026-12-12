@@ -1,7 +1,7 @@
 {
   "name": "tbo-archive-desktop",
   "private": true,
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "TBO Archive desktop build",
   "scripts": {
     "stage": "python stage.py",
