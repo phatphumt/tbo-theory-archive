@@ -11,13 +11,15 @@ on-screen multiple true/false exam mode.
 | `tbo62` | TBO 16 | 2019 (Part A only) |
 | `tbo63` | TBO 17 | 2020 |
 | `tbo65` | TBO 19 | 2022 |
+| `tbo66` | TBO 20 | 2023 (unofficial answer key) |
 | `tbo67` | TBO 21 | 2024 |
-| `tbo68` | TBO 22 | 2025 (no Part B answers in the source) |
+| `tbo68` | TBO 22 | 2025 (unofficial Part B answer key) |
 | `tbo69` | TBO 23 | 2026 |
 
 Each year folder holds `TBO<ed>_Theory_PartA.pdf` / `PartB.pdf` (answers removed),
 plus `_AnswerKey.pdf` (explanations) and `_AnswerSheet.pdf` (one-page ✓/✗ grid)
-for each part. The original reports (`tbo*/source/`) are not in the repository.
+for each part. TBO 20 and TBO 22 Part B were published without answers: their keys are unofficial ones
+made for review, and mark debatable statements with ⚠. The original reports (`tbo*/source/`) are not in the repository.
 
 ## Using the archive
 

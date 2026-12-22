@@ -6,7 +6,9 @@ For every theory paper in site/tools/sections.json it rebuilds the section as
 extract.py did (cover + page range of the source), and reuses the
 tbo-exam-extract skill's parsers:
   tbo_scan.scan -> answer_key.answer_regions -> answer_key.parse_verdicts
-so the answers are exactly the ones on the AnswerSheet PDFs. It also maps
+so the answers are exactly the ones on the AnswerSheet PDFs. Papers marked
+"separateKey" (TBO20 and TBO22 Part B: no answers in the source) take their answers from the "N.k T/F"
+lines of the AnswerKey PDF instead. It also maps
 each question to its page in the exam PDF (for "jump to question") and in the
 AnswerKey PDF ("เฉลยข้อ N", for "Explanation").
 
@@ -53,6 +55,19 @@ def key_pages(pdf_path):
         for m in re.finditer(r"เฉลยข้อ\s*(\d+)", page.get_text()):
             out.setdefault(int(m.group(1)), page.number + 1)
     return out
+
+
+def separate_key(pdf_path):
+    """({question: [T/F] * 4}, {question: page}) from a stand-alone key with
+    "ข้อ N" headings and "N.k T/F explanation" lines (TBO20)."""
+    answers, pages = {}, {}
+    for page in pymupdf.open(pdf_path):
+        text = page.get_text()
+        for m in re.finditer(r"^ข้อ\s*(\d+)\s*$", text, re.M):
+            pages.setdefault(int(m.group(1)), page.number + 1)
+        for m in re.finditer(r"^\s*(\d+)\.([1-4])\s+([TF])\b", text, re.M):
+            answers.setdefault(int(m.group(1)), ["?"] * 4)[int(m.group(2)) - 1] = m.group(3)
+    return answers, pages
 
 
 TOPICS = [("cell", "Cell Structure and Function"), ("plant", "Plant Anatomy and Physiology"),
@@ -114,7 +129,11 @@ def main():
                 answers = [parsed.get(q, ["?"] * 4) for q in qs]
             has_key = os.path.exists(os.path.join(ROOT, key))
             exam_pages = question_pages(os.path.join(ROOT, exam))
-            kpages = key_pages(os.path.join(ROOT, key)) if has_key else {}
+            if p.get("separateKey"):
+                parsed, kpages = separate_key(os.path.join(ROOT, key))
+                answers = [parsed.get(q, ["?"] * 4) for q in qs]
+            else:
+                kpages = key_pages(os.path.join(ROOT, key)) if has_key else {}
             papers.append({
                 "part": p["part"],
                 "exam": exam,
